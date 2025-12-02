@@ -1,0 +1,48 @@
+@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Thiết lập chiều cao 100% để App bung ra toàn màn hình, không bị scroll kép */
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden; /* Ẩn scroll mặc định của trình duyệt để App tự quản lý */
+}
+
+body {
+  @apply bg-[#F5F6FA] text-[#1F2937];
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+}
+
+/* --- Tùy chỉnh Scrollbar (Thanh cuộn) cho đẹp và gọn --- */
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 20px;
+}
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: #94a3b8;
+}
+.chart-bar {
+  transition: height 1s ease-out;
+  animation: growUp 0.8s ease-out forwards;
+}
+@keyframes growUp {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
